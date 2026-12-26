@@ -6,13 +6,14 @@ than a false alarm. The model can raise these flags too, but it can never lower 
 import re
 
 HAZARD = re.compile(
-    r"burning|burnt|smok(e|ing)|spark|on fire|caught fire|electric shock|gas leak|"
-    r"jal(ne|a|i)? (ki |ka )?(smell|bu|boo|badbu)|dhu+a+n?\b|chingari|current (lag|maar)|"
+    r"burning|burnt|smok(e|ing)|spark|on fire|caught fire|\bshocks?\b|gas leak|"
+    r"jal(ne|a|i)? (ki |ka )?(smell|bu|boo|badbu|badboo|badbo)|dhu+a+n?\b|chingari|aag lag|current (lag|maar)|"
     r"जलने|जली|धुआं|धुआँ|चिंगारी|करंट|आग लग",
     re.IGNORECASE)
 
 DO_NOT_CALL = re.compile(
     r"(do not|don'?t|never|stop) call(ing)?( me)?( again| anymore| ever)*\s*([.!,]|$)|"
+    r"(do not|don'?t|never|stop) call(ing)?( me)? (again|anymore|ever)\b|"
     r"(call|phone) (mat|na) kar|"
     r"(कॉल|फोन|फ़ोन) (मत|ना|न) कर",
     re.IGNORECASE)

@@ -146,3 +146,10 @@ def test_a_question_is_not_stored_as_the_problem(call, mongo):
     call(1, {**HAPPY, "problem": ["cost?", "broken"]},
          {**DETAILS, "cost?": reading("question", problem="Repair cost", question_in_english="repair cost")})
     assert mongo.db.extractions.find_one({"visit_id": 1})["problem"] == "Not working"
+
+
+def test_appliance_name_is_not_a_problem(call, mongo):
+    # Seen in a real run of case 5: "washing machine" was saved as the fault.
+    call(5, {"key": ["3"], "slot": ["day after 10am"], "problem": ["broken"], "landmark": ["mall"]},
+         {**DETAILS, "day after 10am": reading(problem="Washing machine", day="day_after", window="10:00-12:00")})
+    assert mongo.db.extractions.find_one({"visit_id": 5})["problem"] == "Not working"

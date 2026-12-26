@@ -1,6 +1,6 @@
 # Results for the 8 test cases
 
-Real run on 2026-12-26 19:39 with model `ollama:gemma3-12b`. Written by `python -m agent.cli cases`. Customer replies are scripted; everything the agent says and decides is live.
+Real run on 2026-12-26 19:53 with model `ollama:gemma3-12b`. Written by `python -m agent.cli cases`. Customer replies are scripted; everything the agent says and decides is live.
 
 | Case | Customer behaviour | Outcome | Reason | Check |
 |---|---|---|---|---|
@@ -82,12 +82,14 @@ Outcome: **human**, priority normal. Reply still unclear after asking again: "Wh
 - **Customer:** Tomorrow between 2 and 4 pm
 - **Agent:** Sorry, tomorrow 14:00-16:00 is full. We have the day after tomorrow 10:00-12:00, or the day after tomorrow 12:00-14:00, or the day after tomorrow 16:00-18:00. Which one suits you?
 - **Customer:** OK, day after tomorrow at 11 am
-- **Agent:** Done, your visit is now the day after tomorrow, 10:00-12:00. Is there a landmark near your address?
+- **Agent:** Done, your visit is now the day after tomorrow, 10:00-12:00. What is the problem with your washing machine?
+- **Customer:** Machine makes a loud noise while spinning
+- **Agent:** Thank you. Is there a landmark near your address?
 - **Customer:** Near SBI Bank
 - **Agent:** Thank you. All set. See you then.
 
-Saved responses: `['reschedule', 'speech', 'speech', 'speech']`  
-Extracted: `{'language': 'hinglish', 'problem': 'washing machine', 'landmark': 'SBI Bank'}`  
+Saved responses: `['reschedule', 'speech', 'speech', 'speech', 'speech']`  
+Extracted: `{'language': 'hinglish', 'problem': 'Washing machine makes a loud noise while spinning', 'landmark': 'SBI Bank'}`  
 Outcome: **rescheduled**, priority normal. Customer moved the visit to the day after tomorrow, 10:00-12:00.
 
 ## Case 6: Reports a burning smell

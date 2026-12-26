@@ -33,7 +33,8 @@ class Mongo:
 
     def human_cases(self, run_id: str) -> list[dict]:
         """The query the brief asks for: cases sent to a human, urgent ones first."""
-        return list(self.db.decision_logs.find(
+        cases = self.db.decision_logs.find(
             {"run_id": run_id, "agent": "decision", "needs_human": True},
             {"_id": 0, "visit_id": 1, "customer": 1, "priority": 1, "reason": 1},
-        ).sort([("priority", -1), ("visit_id", 1)]))
+        )
+        return sorted(cases, key=lambda c: (c["priority"] != "urgent", c["visit_id"]))

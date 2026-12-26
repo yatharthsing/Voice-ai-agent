@@ -109,6 +109,8 @@ class DetailAgent:
             # A question is not a fault report: "what will it cost?" must not become the problem.
             if getattr(reading, field) and reading.intent != "question":
                 details[field] = getattr(reading, field)
+        if is_only_appliance(details.get("problem"), visit["appliance"]):
+            details.pop("problem")          # so that ask_next asks for the fault
         update = {"details": details, "say": "", "wanted": None, "question": None,
                   "unclear": 0}
 
@@ -152,7 +154,7 @@ class DetailAgent:
             return update
 
         # Did the reply answer the question we asked?
-        if asked in ("problem", "landmark") and getattr(reading, asked) and not vague:
+        if asked in ("problem", "landmark") and details_given(update, state, asked) and not vague:
             return {**update, "say": "Thank you."}
         unclear = state["unclear"] + 1
         if unclear >= config.MAX_UNCLEAR:
@@ -225,6 +227,17 @@ class DetailAgent:
                 state["run_id"], visit["id"], "call", customer=visit["name"], needs_human=True,
                 priority=state["priority"], reason=state["reason"])
         return {"transcript": transcript, "say": state["say"].strip()}
+
+
+def is_only_appliance(problem: str | None, appliance: str) -> bool:
+    """"washing machine" names the appliance; it does not say what is wrong with it."""
+    words = set((problem or "").lower().replace(".", "").split())
+    return bool(words) and words <= set(appliance.lower().split()) | {"my", "the", "repair", "machine"}
+
+
+def details_given(update: dict, state: CallState, field: str) -> bool:
+    """Did this reply fill a field that was still empty?"""
+    return bool(update["details"].get(field)) and not state["details"].get(field)
 
 
 def plain(row: dict) -> dict:

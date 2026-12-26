@@ -121,6 +121,9 @@ def check(expect: dict, state: dict, tools: Tools, visit_id: int) -> list[str]:
         problems.append("saved responses differ")
     if expect.get("agent_says", "") not in said:
         problems.append(f"agent never said '{expect['agent_says']}'")
+    for field, word in expect.get("details", {}).items():
+        if word.lower() not in (state["details"].get(field) or "").lower():
+            problems.append(f"{field} is {state['details'].get(field)!r}, expected something with '{word}'")
     if expect.get("open_question") and not state["open_question"]:
         problems.append("question was not passed to a human")
     if expect.get("do_not_call") and not tools.pg.visit(visit_id)["do_not_call"]:

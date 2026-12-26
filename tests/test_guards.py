@@ -5,7 +5,7 @@ from agent import guards
 
 @pytest.mark.parametrize("text", [
     "There is a burning smell", "jalne ki smell aa rahi hai", "जलने की बदबू आ रही है",
-    "I saw sparks", "dhuan nikal raha hai", "machine mein current lag raha hai"])
+    "I saw sparks", "jalne ki badboo aa rahi hai", "shock lagta hai", "aag lag gayi", "I got a shock", "dhuan nikal raha hai", "machine mein current lag raha hai"])
 def test_hazards(text):
     assert guards.is_hazard(text)
 
@@ -16,7 +16,7 @@ def test_not_hazards(text):
 
 
 @pytest.mark.parametrize("text", [
-    "Do not call me again", "don't call me", "Stop calling me!", "mujhe call mat karo", "मुझे कॉल मत करो"])
+    "Do not call me again", "Do not call me again please", "don't call me", "Stop calling me!", "mujhe call mat karo", "मुझे कॉल मत करो"])
 def test_do_not_call(text):
     assert guards.is_do_not_call(text)
 

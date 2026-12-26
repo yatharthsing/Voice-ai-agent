@@ -79,7 +79,7 @@ A human case is `on_hold`: the slot is kept, but no technician goes until a pers
 Table schema: [agent/db/schema.sql](agent/db/schema.sql). Schedule by technician: [agent/db/schedule_query.sql](agent/db/schedule_query.sql). Cases sent to a human, in the MongoDB shell:
 
 ```js
-db.decision_logs.find({ agent: "decision", needs_human: true }).sort({ priority: -1 })
+db.decision_logs.find({ agent: "decision", needs_human: true })
 ```
 
 ## RAG
