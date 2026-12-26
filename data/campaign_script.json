@@ -1,0 +1,12 @@
+{
+  "1":  {"key": ["1"], "problem": ["AC thanda nahi kar raha"], "landmark": ["City Mall ke saamne"], "slot": ["Haan theek hai"]},
+  "2":  {"key": ["2"]},
+  "3":  {"key": ["1"], "problem": ["Actually, I will not be home", "AC se paani tapak raha hai"], "slot": ["Day after tomorrow, 2 to 4 pm"], "landmark": ["Shiv Mandir ke paas"]},
+  "4":  {"key": ["3"], "slot": ["Come sometime after lunch, maybe", "Whenever, I am not sure"]},
+  "5":  {"key": ["1"], "problem": ["वॉशिंग मशीन घूम नहीं रही है"], "landmark": ["रेलवे स्टेशन के पास"], "slot": ["हाँ ठीक है"]},
+  "6":  {"key": ["1"], "problem": ["There is a burning smell from the microwave"]},
+  "7":  {"key": ["<no_answer>", "<no_answer>"]},
+  "8":  {"key": ["1"], "problem": ["Warranty kitne din ki milti hai?", "It makes a rattling noise"], "landmark": ["Next to the petrol pump"], "slot": ["Yes"]},
+  "9":  {"key": ["9", "1"], "problem": ["How much will the repair cost?", "Buttons are not working"], "landmark": ["Near Metro Gate 2"], "slot": ["Yes, that works"]},
+  "10": {"key": ["2"]}
+}
