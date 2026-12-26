@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shramii
+      POSTGRES_PASSWORD: shramii
+      POSTGRES_DB: shramii
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  mongo:
+    image: mongo:8
+    ports: ["127.0.0.1:27018:27017"]
+    volumes: ["mongodata:/data/db"]
+volumes:
+  pgdata:
+  mongodata:
