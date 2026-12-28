@@ -39,7 +39,7 @@ python -m agent.cli traces --share        # one good and one failed LangSmith tr
 
 `chat`, `cases`, `campaign` and `traces` reset the mock data first.
 
-The saved results were made with local Gemma 3 models in Ollama, so anyone can repeat them without a key. Each result file names its model. Running `cases` again replaces `results/test_cases.md`.
+The saved results were made with local Gemma 3 models in Ollama, so anyone can repeat them without a key. Each result file names its model. The Groq model in `.env.example` is only a suggested default; the saved results do not come from it. Running `cases` again replaces `results/test_cases.md`.
 
 ## The three agents
 
