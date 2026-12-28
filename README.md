@@ -6,11 +6,14 @@ An appliance repair service has 10 visits tomorrow, 3 technicians and 4 people o
 
 | Document | What is in it |
 |---|---|
+| [demo/shramii-demo.mp4](demo/shramii-demo.mp4) | Demo video, 2 min 44 s, captions only. Real run output shown as slides |
 | [docs/flow-diagram.md](docs/flow-diagram.md) | Both LangGraph graphs |
 | [docs/integration-design.md](docs/integration-design.md) | One-page design for an existing booking platform |
 | [results/test_cases.md](results/test_cases.md) | Full transcript and result of each of the 8 test cases |
 | [results/sample_campaign.md](results/sample_campaign.md) | A full run: schedule, human cases, one MongoDB document |
 | [data/finetune_samples.jsonl](data/finetune_samples.jsonl) | 10 training examples |
+
+**Still pending: the two LangSmith traces.** The tracing code is in place (`python -m agent.cli traces --share`), but no successful trace has been recorded yet. The links will be added here.
 
 ## Setup
 
